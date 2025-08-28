@@ -1,0 +1,26 @@
+data:
+  bar_interval: "1h"
+  universe: ["BTCUSDT","ETHUSDT","BNBUSDT","XRPUSDT"]
+  start: "2022-01-01"
+  end: "2025-01-01"
+  quote: "USDT"
+signals:
+  window: 240           # rolling window length
+  moment_order: 1       # 1 or 2
+  threshold_method: "median"  # "mean" or "median"
+  ewma_alpha: 0.02      # null to disable
+  up_weight: 0.5
+  down_weight: 0.5
+  min_obs: 60
+strategy:
+  entry_z: 1.5
+  exit_z: 0.5
+  vol_target: 0.15
+  max_gross_leverage: 2.0
+  stop_loss: 0.03
+  time_stop_bars: 72
+backtest:
+  fee_bps: 2.0
+  slippage_bps: 1.0
+  seed: 42
+  walkforward_splits: 4

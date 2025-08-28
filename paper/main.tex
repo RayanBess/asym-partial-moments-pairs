@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\title{Directional Partial Moments for Pairs Trading: Asymmetric Dependence in Crypto Markets}
+\author{Rayan Bessadi}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose directional partial-moment dependence measures that distinguish convergent and divergent behavior in up- and down-states. We show their usefulness for pairs trading in crypto markets and benchmark against correlation- and cointegration-based baselines.
+
+*
+\end{abstract}
+
+\section{Introduction}
+% TODO
+
+\section{Method}
+Define thresholds $m_X, m_Y$. For window $W$ and order $k$, define
+\[
+\text{CUPM}_t = \sum_{s=t-W+1}^{t} (X_s-m_X)_+^k (Y_s-m_Y)_+^k,
+\quad
+\text{DUPM}_t = \sum (X_s-m_X)_+^k (m_Y-Y_s)_+^k,
+\]
+\[
+\text{CLPM}_t = \sum (m_X-X_s)_+^k (m_Y-Y_s)_+^k,
+\quad
+\text{DLPM}_t = \sum (m_X-X_s)_+^k (Y_s-m_Y)_+^k.
+\]
+Ratios:
+\[
+r^{UP}_t = \frac{\text{CUPM}_t}{\text{CUPM}_t+\text{DUPM}_t},\quad
+r^{DOWN}_t = \frac{\text{CLPM}_t}{\text{CLPM}_t+\text{DLPM}_t}.
+\]
+
+\section{Strategy and Backtest}
+% TODO: data, signals, risk, costs, evaluation
+
+\section{Results}
+% TODO
+
+\section{Discussion and Conclusion}
+% TODO
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
+
